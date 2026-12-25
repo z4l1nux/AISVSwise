@@ -32,6 +32,9 @@
   "Controle" (heatmap header); both are now translated.
 - README described a gauge chart and on-page radar charts that the results page does not
   show; it now lists the charts that exist (radar charts are part of the PDF export).
+- The Provider, API Key and Model labels on the AI settings page were dark gray on the dark
+  card (about 2.2:1 contrast); they now use the lighter gray of the rest of the page (about
+  7.5:1). The README screenshot of that page was recaptured.
 
 ### Changed
 
