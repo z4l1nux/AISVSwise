@@ -116,6 +116,8 @@
     },
     "levelCompliance": "Conformidade por Nível de Verificação",
     "levelDesc": "% de requisitos respondidos ‘Sim, para a maioria’ ou ‘Sim, para todos’",
+    "requirementsUnit": "requisitos",
+    "controlColumn": "Controle",
     "l1Label": "N1 — Fundamental",
     "l1Desc": "Controles essenciais para qualquer aplicação de IA",
     "l2Label": "N2 — Padrão",
