@@ -3,6 +3,8 @@ import { useDropzone } from 'react-dropzone';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { motion } from 'framer-motion';
+import { isRequirementKey } from '../features/assessment/surveys/aisvs/keys';
+import { MAX_REPORT_BYTES, classifyReport, sanitizeReport } from '../features/assessment/surveys/aisvs/compat';
 
 interface InputFileProps {
   fileName: string;
@@ -22,25 +24,37 @@ const InputFile = (props: InputFileProps) => {
             const reader = new FileReader();
 
             if ((file as any).path?.split('.').pop() === 'json' || file.name.endsWith('.json')) {
+                const fail = (messageKey: string) => {
+                    setUploadMessage(t(messageKey));
+                    setUploadColour('red');
+                };
+                if (file.size > MAX_REPORT_BYTES) {
+                    fail('errorTooLarge');
+                    return;
+                }
                 reader.onabort = () => console.warn('File Reading was aborted');
                 reader.onerror = () => console.warn('file reading has failed');
                 reader.onload = () => {
-                    const results = reader.result as string;
+                    let clean: Record<string, unknown>;
                     try {
-                        const parsed = JSON.parse(results);
-                        const hasQuestions = Object.keys(parsed).some(k => k.startsWith('question'));
-                        const hasMetadata  = 'Company Name' in parsed || 'llmAnalysis' in parsed;
-                        if (!hasQuestions && !hasMetadata) {
-                            setUploadMessage(t('errorFormat'));
-                            setUploadColour('red');
-                            return;
-                        }
+                        const parsed = JSON.parse(reader.result as string);
+                        const kind = classifyReport(parsed);
+                        if (kind === 'legacy-draft') return fail('errorLegacyDraft');
+                        if (kind === 'other-version') return fail('errorOtherVersion');
+                        // Imported files are untrusted: keep only known keys with valid values.
+                        clean = sanitizeReport(parsed);
                     } catch {
-                        setUploadMessage(t('errorFormat'));
-                        setUploadColour('red');
-                        return;
+                        return fail('errorFormat');
                     }
-                    sessionStorage.setItem(props.fileName, results);
+                    const hasQuestions = Object.keys(clean).some(isRequirementKey);
+                    const hasMetadata  = 'Company Name' in clean || 'llmAnalysis' in clean;
+                    if (!hasQuestions && !hasMetadata) return fail('errorFormat');
+
+                    try {
+                        sessionStorage.setItem(props.fileName, JSON.stringify(clean));
+                    } catch {
+                        return fail('errorTooLarge');
+                    }
                     location.reload();
                     setUploadState(true);
                 };

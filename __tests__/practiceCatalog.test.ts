@@ -20,8 +20,8 @@ describe('AISVS practice catalog', () => {
         calculator.computeResults();
 
         expect(PRACTICE_CATALOG.map(practice => practice.name)).toEqual(calculator.practiceNames);
-        expect(PRACTICE_CATALOG).toHaveLength(97);
-        expect(CONTROLS).toHaveLength(14);
+        expect(PRACTICE_CATALOG).toHaveLength(44);
+        expect(CONTROLS).toHaveLength(12);
     });
 
     it('uses unique stable AISVS requirement IDs', () => {

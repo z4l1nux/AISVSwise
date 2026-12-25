@@ -3,6 +3,7 @@
  */
 
 import type { ScorePayload, PreviousPayload } from '../../types';
+import { AISVS_VERSION } from '../assessment/surveys/aisvs/keys';
 
 interface BuildPromptParams extends ScorePayload {
     previous: PreviousPayload | null;
@@ -117,10 +118,10 @@ ${prevBfLines}
     return `You are an expert OWASP AISVS (Artificial Intelligence Security Verification Standard) security advisor.
 ${lang}
 
-Analyze the following AISVS v1.0 assessment results${projectLine ? ` for "${projectLine}"` : ''} and provide a structured security analysis.
+Analyze the following AISVS v${AISVS_VERSION} assessment results${projectLine ? ` for "${projectLine}"` : ''} and provide a structured security analysis.
 
 AISVS context:
-- 14 security controls covering the full AI lifecycle (training data, input validation, model lifecycle, infrastructure, access control, supply chain, model behavior, memory/vectors, agentic actions, MCP security, adversarial robustness, privacy, monitoring, human oversight)
+- 12 security controls covering the full AI lifecycle (training data, input validation, model lifecycle, infrastructure, access control, supply chain, model behavior, memory/vectors, orchestration and agentic security, MCP security, adversarial robustness, monitoring and logging)
 - 3 verification levels: L1 (foundational, every AI app must meet), L2 (standard, production systems), L3 (advanced, critical/regulated)
 - A requirement is "met" when answered "Yes, for most" (≥50% of scope) or "Yes, for all" (100%)
 
@@ -145,5 +146,5 @@ ${weakestLines}
 ${distributionLines}
 ${comparisonSection}
 ---
-Be specific, actionable, and grounded in AISVS v1.0 requirements. Reference concrete AISVS control IDs where relevant (e.g., C2.1 for prompt injection, C9 for agentic risks).`;
+Be specific, actionable, and grounded in AISVS v${AISVS_VERSION} requirements. Reference concrete AISVS control IDs where relevant (e.g., C2.1 for prompt injection, C9 for agentic risks).`;
 }

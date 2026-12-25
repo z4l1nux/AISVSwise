@@ -1,0 +1,38 @@
+# Deterministic rules covered by __tests__/aisvsCatalog.test.ts,
+# __tests__/aisvsCompat.test.ts, __tests__/maturityMigration.test.ts,
+# and __tests__/legacyFlows.test.tsx.
+cases:
+  - name: catalog matches the AISVS 1.01 release
+    input: bundled catalog
+    expected:
+      chapters: 12
+      sections: 44
+      requirements: 213
+      levels: { L1: 57, L2: 110, L3: 46 }
+  - name: release-note changes are present
+    input: catalog lookups
+    expected:
+      removed: ["C10.2.6"]
+      level_1_additions: ["C10.2.8", "C10.4.11", "C10.4.14", "C10.4.19"]
+      moved_to_level_1: ["C10.2.7", "C10.3.3"]
+  - name: question names cannot collide with the draft
+    input: "req_1_1_1"
+    expected: not a legacy key
+  - name: draft report is refused
+    input: { q_c01_1_1_1: 1, Company Name: ACME }
+    expected_error: "upload.errorLegacyDraft; sessionStorage.loadedResults stays empty"
+  - name: file mixing draft and current answers is refused
+    input: { q_c01_1_1_1: 1, req_1_1_1: 1 }
+    expected_error: legacy-draft
+  - name: current report is accepted
+    input: { req_1_1_1: 1 }
+    expected: current
+  - name: stale draft answers in an open tab are dropped
+    input: sessionStorage.assessmentState = { q_c01_1_1_1: 1, req_1_1_1: 0.5 }
+    expected: { req_1_1_1: 0.5 }
+  - name: unversioned targets and plans are archived
+    input: localStorage targets and plans without aisvswise_aisvs_version
+    expected: active keys empty, *_legacy_draft keys hold the original JSON, version marker set
+  - name: archive failure does not lose data
+    input: localStorage.setItem throws
+    expected: loaders return empty; original keys unchanged

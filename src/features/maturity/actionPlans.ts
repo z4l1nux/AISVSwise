@@ -1,4 +1,5 @@
 import { findPractice } from './practiceCatalog';
+import { ARCHIVE_FAILED_MESSAGE, ensureCurrentStandard } from './standardVersion';
 
 export const ACTION_PLANS_STORAGE_KEY = 'aisvswise_action_plans';
 
@@ -41,6 +42,7 @@ function isPriority(value: unknown): value is ActionPriority {
 
 export function loadActionPlans(): ActionPlan[] {
     if (typeof window === 'undefined') return [];
+    if (!ensureCurrentStandard()) return [];
     const raw = window.localStorage.getItem(ACTION_PLANS_STORAGE_KEY);
     if (!raw) return [];
     try {
@@ -61,6 +63,7 @@ export function loadActionPlans(): ActionPlan[] {
 
 export function saveActionPlans(plans: ActionPlan[]): void {
     if (typeof window === 'undefined') return;
+    if (!ensureCurrentStandard()) throw new Error(ARCHIVE_FAILED_MESSAGE);
     window.localStorage.setItem(ACTION_PLANS_STORAGE_KEY, JSON.stringify(plans));
 }
 

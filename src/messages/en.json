@@ -11,13 +11,13 @@
   "home": {
     "title": "AISVS",
     "subtitle": "OWASP AI Security Verification Standard Tool",
-    "description": "The AISVS tool provides a browser-based interface to assess your organization's AI security posture across 14 controls. With this tool, you can:",
+    "description": "The AISVS tool provides a browser-based interface to assess your organization's AI security posture across the 12 controls of OWASP AISVS 1.01. With this tool, you can:",
     "features": {
-      "feature1": "Assess your AI security practices across 14 controls",
+      "feature1": "Assess your AI security practices across 12 controls",
       "feature2": "Visualize your AI security maturity with dynamic charts",
       "feature3": "Compare your results over time and get AI-powered analysis",
       "feature1Desc": "Evaluate AI security practices from training data to model governance.",
-      "feature2Desc": "Generate radar and bar charts showing your posture across all 14 AISVS controls.",
+      "feature2Desc": "Generate radar and bar charts showing your posture across all 12 AISVS controls.",
       "feature3Desc": "Results are stored locally in JSON – private and never uploaded to any server."
     },
     "startAssessment": "Start Assessment",
@@ -64,12 +64,10 @@
       "c06": "C6 Supply Chain",
       "c07": "C7 Model Behavior",
       "c08": "C8 Memory & Vectors",
-      "c09": "C9 Agentic Actions",
+      "c09": "C9 Agentic Security",
       "c10": "C10 MCP Security",
       "c11": "C11 Adversarial Robustness",
-      "c12": "C12 Privacy",
-      "c13": "C13 Monitoring",
-      "c14": "C14 Human Oversight",
+      "c12": "C12 Monitoring & Logging",
       "details": "Details"
     }
   },
@@ -160,12 +158,10 @@
       "Control 6": "C6 Supply Chain",
       "Control 7": "C7 Model Behavior",
       "Control 8": "C8 Memory & Vectors",
-      "Control 9": "C9 Agentic Actions",
+      "Control 9": "C9 Agentic Security",
       "Control 10": "C10 MCP Security",
       "Control 11": "C11 Adversarial",
-      "Control 12": "C12 Privacy",
-      "Control 13": "C13 Monitoring",
-      "Control 14": "C14 Human Oversight"
+      "Control 12": "C12 Monitoring"
     },
     "practices": {
       "Strategy and Metrics": "Strategy & Metrics",
@@ -193,6 +189,11 @@
     "plansTitle": "Action Plans",
     "plansSubtitle": "Track remediation work linked to AISVS sub-controls.",
     "coverageSummary": "{count} of {total} sub-controls have a target.",
+    "legacyNoticeTitle": "Targets and plans from an earlier AISVS draft were archived",
+    "legacyNoticeBody": "AISVSwise now follows OWASP AISVS 1.01 (12 controls, 213 requirements). Sub-control IDs from the earlier 14-control draft no longer match, so your saved targets and action plans were archived on this device instead of being applied to the wrong sub-controls. Download them to recreate what you still need.",
+    "legacyNoticeDownload": "Download archive (JSON)",
+    "legacyNoticeDismiss": "Delete archive",
+    "legacyNoticeDismissConfirm": "Permanently delete the archived targets and plans from this device?",
     "saved": "Saved",
     "presetLabel": "Set all targets:",
     "clearAll": "Clear all",
@@ -258,7 +259,10 @@
   },
   "upload": {
     "dropzone": "Drag 'n' Drop some files here, or click to select files",
-    "errorFormat": "The file(s) you have uploaded aren't in JSON format. Please use only JSON collected from this tool"
+    "errorFormat": "The file(s) you have uploaded aren't in JSON format. Please use only JSON collected from this tool",
+    "errorLegacyDraft": "This file was saved with an earlier AISVS draft (14 controls) and cannot be loaded. AISVSwise now follows OWASP AISVS 1.01 (12 controls); please run a new assessment.",
+    "errorOtherVersion": "This file was saved for a different AISVS version and cannot be loaded. This build of AISVSwise assesses OWASP AISVS 1.01.",
+    "errorTooLarge": "The file could not be loaded: it is too large (1 MB limit) or the browser storage is full."
   },
   "notFound": {
     "title": "404 - Oops!",
@@ -378,7 +382,7 @@
     "plansTitle": "AISVS | Action Plans",
     "aboutTitle": "AISVS | About",
     "aiTitle": "AISVS | AI Settings",
-    "description": "OWASP AISVS Assessment Tool - Evaluate your organization's AI security posture across 14 controls",
+    "description": "OWASP AISVS Assessment Tool - Evaluate your organization's AI security posture across 12 controls",
     "keywords": "owasp, aisvs, ai security, llm security, assessment, verification standard, artificial intelligence"
   }
 }

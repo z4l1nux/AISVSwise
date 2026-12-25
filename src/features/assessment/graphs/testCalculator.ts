@@ -40,8 +40,8 @@ export interface ControlLevelData {
   byLevel: { [level: number]: LevelStat };
 }
 
-function parseLevel(description: string): number {
-  const m = description?.match(/Level:\s*(\d)/);
+export function parseLevel(description: string): number {
+  const m = description?.match(/(?:Level|Nível):\s*(\d)/);
   return m ? parseInt(m[1], 10) : 0;
 }
 

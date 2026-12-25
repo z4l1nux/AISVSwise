@@ -82,8 +82,8 @@ describe('i18n message files', () => {
       })
     })
 
-    it('has all 14 AISVS control labels', () => {
-      for (let i = 1; i <= 14; i++) {
+    it('has all 12 AISVS control labels', () => {
+      for (let i = 1; i <= 12; i++) {
         const key = `Control ${i}`
         expect(en.charts.businessFunctions[key]).toBeDefined()
         expect(pt.charts.businessFunctions[key]).toBeDefined()

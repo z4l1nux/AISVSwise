@@ -1,4 +1,5 @@
 import { findPractice } from './practiceCatalog';
+import { ARCHIVE_FAILED_MESSAGE, ensureCurrentStandard } from './standardVersion';
 
 export const TARGETS_STORAGE_KEY = 'aisvswise_targets';
 export const MAX_TARGET = 3;
@@ -23,6 +24,7 @@ function sanitizeNotes(notes: unknown): string | undefined {
 
 export function loadTargets(): TargetsMap {
     if (typeof window === 'undefined') return {};
+    if (!ensureCurrentStandard()) return {};
     const raw = window.localStorage.getItem(TARGETS_STORAGE_KEY);
     if (!raw) return {};
     try {
@@ -47,6 +49,7 @@ export function loadTargets(): TargetsMap {
 
 export function saveTargets(targets: TargetsMap): void {
     if (typeof window === 'undefined') return;
+    if (!ensureCurrentStandard()) throw new Error(ARCHIVE_FAILED_MESSAGE);
     window.localStorage.setItem(TARGETS_STORAGE_KEY, JSON.stringify(targets));
 }
 
@@ -75,5 +78,6 @@ export function resetTarget(targets: TargetsMap, practiceId: string): TargetsMap
 
 export function clearTargets(): void {
     if (typeof window === 'undefined') return;
+    if (!ensureCurrentStandard()) throw new Error(ARCHIVE_FAILED_MESSAGE);
     window.localStorage.removeItem(TARGETS_STORAGE_KEY);
 }
