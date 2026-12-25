@@ -7,6 +7,8 @@
 - [x] Results, comparison, export, targets, and action plans.
 - [x] English and Portuguese interface and optional AI-provider analysis.
 - [x] PR checks for Semgrep, Vet, TruffleHog, typecheck, and documentation.
+- [x] No OWASP branding (logo, text logo, "made by OWASP" wording); the standard is credited
+      under CC BY-SA 4.0 (`specs/2026-12-25-remove-org-branding/`).
 
 ## Approved next steps
 
