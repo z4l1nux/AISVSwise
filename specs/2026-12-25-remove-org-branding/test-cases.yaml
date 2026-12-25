@@ -1,0 +1,13 @@
+# Deterministic rules covered by __tests__/branding.test.ts.
+cases:
+  - name: logo and text logo are not shipped
+    input: public/logo.png, public/Footer.png
+    expected: files do not exist
+  - name: footer credits only the standard
+    input: footer messages in en and pt
+    expected:
+      keys: [copyright, modelAttribution]
+      forbidden: [Foundation, Community, "❤"]
+  - name: README has no logo, community line or Slack link
+    input: README.md
+    expected: license badge points at this repository; CC BY-SA 4.0 credit present

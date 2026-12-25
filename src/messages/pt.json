@@ -10,7 +10,7 @@
   },
   "home": {
     "title": "AISVS",
-    "subtitle": "Ferramenta OWASP de Verificação de Segurança em IA",
+    "subtitle": "Ferramenta de Verificação de Segurança em IA",
     "description": "A ferramenta AISVS oferece uma interface no navegador para avaliar a postura de segurança de IA da sua organização nos 12 controles do OWASP AISVS 1.01. Com esta ferramenta, você pode:",
     "features": {
       "feature1": "Avaliar práticas de segurança de IA em 12 controles",
@@ -33,7 +33,7 @@
       "purpose4": "Definir e medir atividades de segurança em todo o ciclo de vida da IA."
     },
     "sammFlexibility": "O AISVS é flexível o suficiente para ser usado por organizações de todos os tamanhos, para um único produto de IA ou em todo um portfólio de IA.",
-    "badge": "Padrão OWASP de Verificação de Segurança em IA"
+    "badge": "Padrão de Verificação de Segurança em IA"
   },
   "assessment": {
     "title": "Avaliação AISVS",
@@ -272,8 +272,8 @@
     "redirect": "Voltando para a"
   },
   "footer": {
-    "copyright": "© 2026 AISVS - OWASP Foundation",
-    "madeWith": "Feito com ❤️ pela Comunidade OWASP"
+    "copyright": "© 2026 AISVSwise",
+    "modelAttribution": "Questionário baseado no OWASP AISVS, licenciado sob CC BY-SA 4.0"
   },
   "buttons": {
     "next": "Próximo",
@@ -361,8 +361,6 @@
     "infoPersistBody": "A análise gerada é embutida no arquivo JSON do relatório e reaparece ao importar o relatório para comparação."
   },
   "a11y": {
-    "logoAlt": "Logo AISVSwise",
-    "owaspLogoAlt": "Logo OWASP",
     "selectLanguage": "Selecionar idioma",
     "toggleAutoAnalysis": "Alternar análise automática",
     "collapse": "Recolher",
@@ -384,7 +382,7 @@
     "plansTitle": "AISVS | Planos de Ação",
     "aboutTitle": "AISVS | Sobre",
     "aiTitle": "AISVS | Configurações de IA",
-    "description": "Ferramenta OWASP AISVS - Avalie a postura de segurança de IA da sua organização em 12 controles",
+    "description": "Ferramenta AISVS - Avalie a postura de segurança de IA da sua organização em 12 controles",
     "keywords": "owasp, aisvs, segurança de ia, llm, avaliação, padrão de verificação, inteligência artificial"
   }
 }

@@ -35,4 +35,13 @@
 
 ### Changed
 
+- Remove the OWASP branding: the OWASP logo and text logo (navbar, footer, README), "© … OWASP
+  Foundation", "Made with ❤️ by the OWASP Community", the OWASP Slack link and the README
+  lines that gave OWASP the copyright and the modernization credit. The license badge now
+  points at this repository, the home badge and subtitle say "AI Security Verification
+  Standard", and the footer and README credit the questionnaire under CC BY-SA 4.0.
+  "OWASP AISVS" still names the standard that is assessed. `LICENSE` is unchanged; the README
+  no longer states a copyright holder (see `LICENSE`). Deleted `public/logo.png` and
+  `public/Footer.png`; README screenshots recaptured. Spec:
+  `specs/2026-12-25-remove-org-branding/`.
 - Write SDSD specifications, templates, skills, and agent profiles in English.

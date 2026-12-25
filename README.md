@@ -1,5 +1,4 @@
 <p align="center">
-    <img alt="OWASP logo" style="background-color:grey" src="https://owasp.org/assets/images/logo.svg" height="128">
     <h1 align="center">AISVSwise</h1>
 </p>
 
@@ -7,7 +6,7 @@
   <img alt="Next.js" src="https://img.shields.io/badge/Next.js-16.2.1-black?style=for-the-badge&logo=next.js">
   <img alt="React" src="https://img.shields.io/badge/React-18.3-blue?style=for-the-badge&logo=react">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.7-3178c6?style=for-the-badge&logo=typescript">
-  <img alt="License" src="https://img.shields.io/github/license/owaspsamm/AISVSwise?style=for-the-badge">
+  <img alt="License" src="https://img.shields.io/github/license/z4l1nux/AISVSwise?style=for-the-badge">
 </p>
 
 ## 🚀 Introduction
@@ -234,7 +233,7 @@ AISVSwise/
 │   │   └── ai-analysis/        # LLM integration (settings, analysis, crypto, prompt)
 │   ├── components/             # Shared UI components
 │   │   ├── navbar.tsx          # Sticky glassmorphism navbar
-│   │   ├── footer.tsx          # OWASP footer
+│   │   ├── footer.tsx          # Footer
 │   │   ├── LanguageSwitcher.tsx# Animated language dropdown
 │   │   ├── inputfile.tsx       # Drag-and-drop file upload
 │   │   └── buttons/            # NavButton, SurveyButton, DropdownButton
@@ -270,13 +269,9 @@ workflow, specification scale, validation commands, and pull request guidance.
 
 This project is licensed under the **Apache License 2.0** — see the [LICENSE](LICENSE) file for details.
 
-Copyright 2021-2026 OWASP Foundation.
-
 ## 🔗 Resources
 
 - **OWASP AISVS**: [https://owasp.org/www-project-artificial-intelligence-security-verification-standard/](https://owasp.org/www-project-artificial-intelligence-security-verification-standard/)
-- **OWASP Foundation**: [https://owasp.org](https://owasp.org)
-- **OWASP Slack**: Join the community for support and discussions
 
 ## 🐛 Known Issues
 
@@ -285,8 +280,8 @@ Copyright 2021-2026 OWASP Foundation.
 
 ## 🎉 Acknowledgments
 
-- OWASP Foundation for the AISVS framework
-- Modernization, redesign, and AI integration by the OWASP community
+- The [OWASP AISVS project](https://owasp.org/www-project-artificial-intelligence-security-verification-standard/) for the AISVS standard; the questionnaire text comes from it and is licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Modernization, redesign, and AI integration by the community
 
 ## 📈 Version History
 
@@ -325,7 +320,4 @@ Copyright 2021-2026 OWASP Foundation.
 - **v0.1.0** (2021–2023) — Original release
     - Next.js 10, React 16, basic SAMM assessment functionality
 
----
-
-<p align="center">Made with ❤️ by the OWASP Community</p>
 # AISVSwise
