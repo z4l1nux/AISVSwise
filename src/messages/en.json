@@ -116,6 +116,8 @@
     },
     "levelCompliance": "Compliance by Verification Level",
     "levelDesc": "% of requirements answered ‘Yes, for most’ or ‘Yes, for all’",
+    "requirementsUnit": "requirements",
+    "controlColumn": "Control",
     "l1Label": "L1 — Foundational",
     "l1Desc": "Essential controls for every AI application",
     "l2Label": "L2 — Standard",
