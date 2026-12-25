@@ -16,6 +16,12 @@
 
 OWASP AISVS is an open framework for verifying the security of AI systems — including LLMs, agents, RAG pipelines, and model infrastructure. AISVSwise walks your organization through the 12 controls of [AISVS 1.01](https://github.com/OWASP/AISVS/releases/tag/v1.01), scores your maturity across 44 sub-controls and 213 requirements, and provides AI-powered improvement recommendations — all without uploading any data to a server.
 
+![AISVSwise home page: dark glassmorphism theme, navigation bar, "Start Assessment" and "View Results" buttons, and the three feature cards](docs/screenshots/home.png)
+
+> Screenshots in this README come from the running app with the bundled sample report
+> (`public/aisvs-test-result.json`, a fictional "ACME Corp" assessment) and made-up
+> targets and action plans. Nothing is uploaded anywhere.
+
 ## ✨ What's New in This Version
 
 ### 🔒 Security Enhancements
@@ -133,17 +139,31 @@ AISVSwise supports multiple languages via **next-intl v4**.
 - **Import/Export** — Share results in JSON format
 - **Panel navigation** — Previous/Next buttons within each control
 
+![Assessment page in English showing the 12 control steps, C9 Agentic Security selected, and requirement C9.1.1 with its four answer options](docs/screenshots/assessment.png)
+
+The whole interface and every requirement are available in Brazilian Portuguese:
+
+![Assessment page in Portuguese with the same 12 controls and the requirement text translated](docs/screenshots/assessment-pt.png)
+
 ### Results Page (`/results`)
 
 - **Visual Analytics:**
-    - 🎯 Gauge Chart — Overall maturity score (0–3 scale)
-    - 📊 Bar Charts — Response distribution and control scores
-    - 🕸️ Radar Charts — Multi-dimensional view across all 12 controls
-    - 📋 Practice Breakdown Table — Color-coded maturity levels (Initial / Managed / Defined / Optimized)
+    - 🎯 Compliance by Verification Level — share of Level 1, 2, and 3 requirements answered "Yes, for most" or "Yes, for all"
+    - 🗺️ Control Coverage Heatmap — compliance per control and verification level
+    - 📊 Bar Charts — Response distribution, score by control, and score by sub-control (0–3 scale)
+    - 📋 Sub-Control Breakdown Table — Color-coded maturity levels (Initial / Managed / Defined / Optimized)
 - **Comparison Mode** — Compare current vs. previous assessments
 - **Target Gap Analysis** — Compare completed sub-control scores with local targets, including per-control averages and the largest shortfalls
-- **Export Options** — Download results as JSON or PDF
+- **Export Options** — Download results as JSON, or export the graphs (including radar charts of controls and sub-controls) as a PDF
 - **AI Analysis** — Detailed insights and improvement roadmap via LLM
+
+![Results header with the project name and the three cards Compliance by Verification Level: L1 60%, L2 53%, L3 54%](docs/screenshots/results-overview.png)
+
+![Control Coverage Heatmap with compliance percentages per control for Level 1, Level 2, Level 3, and overall](docs/screenshots/results-heatmap.png)
+
+![Sub-Control Breakdown table listing each AISVS 1.01 sub-control with its compliance percentage and maturity level](docs/screenshots/results-breakdown.png)
+
+![Target gap analysis with current and target averages, a chart per control, the largest gaps, and a table linking each gap to an action plan](docs/screenshots/results-gap.png)
 
 ### Targets Page (`/targets`)
 
@@ -151,11 +171,15 @@ AISVSwise supports multiple languages via **next-intl v4**.
 - Add optional rationale notes, apply presets, and review target coverage by control
 - Targets are stored in this browser and reused across assessment sessions; they are not included in exported assessment JSON
 
+![Maturity Targets page with sliders from 0 to 3 for each sub-control, grouped by control, and optional notes](docs/screenshots/targets.png)
+
 ### Action Plans Page (`/action-plans`)
 
 - Create remediation tasks linked to an AISVS sub-control, with owner, due date, status, priority, and description
 - Filter tasks and highlight overdue plans
 - Plans are stored locally on this device and are not synchronized between users or devices
+
+![Action Plans page listing remediation tasks with priority, owner, due date, status, and an Overdue badge](docs/screenshots/action-plans.png)
 
 ### AI Settings Page (`/ai`)
 
@@ -163,6 +187,8 @@ AISVSwise supports multiple languages via **next-intl v4**.
 - **Dynamic Model Fetching** — Models fetched live from the provider API
 - **Encrypted Storage** — API keys encrypted with AES-GCM, stored only on device
 - **Auto-Analysis Toggle** — Optionally trigger analysis automatically after completing an assessment
+
+![AI Analysis Settings page with provider selection, an API key field, model selection, and the auto-analysis toggle](docs/screenshots/ai-settings.png)
 
 ## 🎯 Usage Guide
 
@@ -173,6 +199,7 @@ AISVSwise supports multiple languages via **next-intl v4**.
 5. **Set Targets** — Define desired maturity levels at `/targets`; incomplete sub-controls are excluded from gap calculations
 6. **Track Improvements** — Create and manage remediation work at `/action-plans`
 7. **AI Analysis** — Configure a provider at `/ai`, then click "Analyze Results"
+8. **Compare** — Upload a previous JSON report to visualize improvements over time
 
 ### Upgrading from an earlier build
 
@@ -182,7 +209,6 @@ are refused on import, and targets and action plans saved by those builds are
 archived on the device (download or delete them from the notice on the Targets
 and Action Plans pages). To adopt a newer AISVS release, see
 `specs/2026-12-25-aisvs-1-01-update/EXECUTE.md`.
-8. **Compare** — Upload a previous JSON report to visualize improvements over time
 
 ## 🏗️ Project Structure
 
@@ -215,7 +241,9 @@ AISVSwise/
 │   ├── types/                  # Shared TypeScript types (index.ts)
 │   ├── messages/               # i18n translation files (en.json, pt.json)
 │   └── styles/                 # Global CSS (Tailwind v4, SurveyJS dark overrides)
-├── __tests__/                  # Jest unit tests (122 tests)
+├── __tests__/                  # Jest unit tests
+├── scripts/                    # sync-aisvs-catalog.mjs (regenerates the AISVS catalog from a release)
+├── docs/screenshots/           # Images used in this README
 └── public/                     # Static assets
 ```
 

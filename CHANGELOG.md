@@ -21,9 +21,17 @@
 - Imported assessment files are validated: files stamped for another AISVS version or
   larger than 1 MB are refused, and only known keys with valid answers are kept.
 - `scripts/sync-aisvs-catalog.mjs` to regenerate the catalog from an upstream AISVS release.
+- Screenshots of the application in the README (`docs/screenshots/`).
 
 - SDSD contribution workflow, project principles, reusable feature-spec templates,
   and Markdown/spell checks for SDSD documentation.
+
+### Fixed
+
+- The English results page showed the Portuguese words "requisitos" (level cards) and
+  "Controle" (heatmap header); both are now translated.
+- README described a gauge chart and on-page radar charts that the results page does not
+  show; it now lists the charts that exist (radar charts are part of the PDF export).
 
 ### Changed
 
