@@ -82,8 +82,9 @@ interface LevelBarProps {
     desc: string;
     stat: LevelStat;
     color: string;
+    unit: string;
 }
-const LevelBar = ({ label, desc, stat, color }: LevelBarProps) => {
+const LevelBar = ({ label, desc, stat, color, unit }: LevelBarProps) => {
     const pct = stat.pct < 0 ? 0 : stat.pct;
     return (
         <div className="mb-5">
@@ -91,7 +92,7 @@ const LevelBar = ({ label, desc, stat, color }: LevelBarProps) => {
                 <span className="font-semibold text-slate-200 text-sm">{label}</span>
                 <span className="font-bold text-lg" style={{ color }}>{pct}%</span>
             </div>
-            <div className="text-xs text-slate-500 mb-2">{desc} &mdash; {stat.met}/{stat.total} requisitos</div>
+            <div className="text-xs text-slate-500 mb-2">{desc} &mdash; {stat.met}/{stat.total} {unit}</div>
             <div className="w-full bg-white/10 rounded-full h-3 overflow-hidden">
                 <div
                     className="h-3 rounded-full transition-all duration-700"
@@ -108,14 +109,15 @@ interface HeatmapProps {
     controlData: ControlLevelData[];
     naLabel: string;
     overallLabel: string;
+    controlLabel: string;
     tCharts: any;
 }
-const ControlHeatmap = ({ controlNames, controlData, naLabel, overallLabel, tCharts }: HeatmapProps) => (
+const ControlHeatmap = ({ controlNames, controlData, naLabel, overallLabel, controlLabel, tCharts }: HeatmapProps) => (
     <div className="overflow-x-auto">
         <table className="w-full border-collapse text-xs">
             <thead>
                 <tr className="bg-white/5">
-                    <th className="px-3 py-2.5 text-left text-slate-400 font-bold border-b-2 border-white/10 min-w-[160px]">Controle</th>
+                    <th className="px-3 py-2.5 text-left text-slate-400 font-bold border-b-2 border-white/10 min-w-[160px]">{controlLabel}</th>
                     <th className="px-3 py-2.5 text-center text-slate-400 font-bold border-b-2 border-white/10 w-20">L1</th>
                     <th className="px-3 py-2.5 text-center text-slate-400 font-bold border-b-2 border-white/10 w-20">L2</th>
                     <th className="px-3 py-2.5 text-center text-slate-400 font-bold border-b-2 border-white/10 w-20">L3</th>
@@ -406,6 +408,7 @@ const Results = () => {
                                     desc={t('l1Desc')}
                                     stat={levelStats.L1}
                                     color="#f87171"
+                                    unit={t('requirementsUnit')}
                                 />
                             </div>
                             <div className="bg-white/5 rounded-xl p-5 border border-amber-400/20">
@@ -414,6 +417,7 @@ const Results = () => {
                                     desc={t('l2Desc')}
                                     stat={levelStats.L2}
                                     color="#fbbf24"
+                                    unit={t('requirementsUnit')}
                                 />
                             </div>
                             <div className="bg-white/5 rounded-xl p-5 border border-blue-400/20">
@@ -422,6 +426,7 @@ const Results = () => {
                                     desc={t('l3Desc')}
                                     stat={levelStats.L3}
                                     color="#60a5fa"
+                                    unit={t('requirementsUnit')}
                                 />
                             </div>
                         </div>
@@ -459,6 +464,7 @@ const Results = () => {
                             controlData={controlData}
                             naLabel={t('naLabel')}
                             overallLabel={t('overallPct')}
+                            controlLabel={t('controlColumn')}
                             tCharts={tCharts}
                         />
                     </SectionCard>
