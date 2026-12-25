@@ -11,13 +11,13 @@
   "home": {
     "title": "AISVS",
     "subtitle": "Ferramenta OWASP de Verificação de Segurança em IA",
-    "description": "A ferramenta AISVS oferece uma interface no navegador para avaliar a postura de segurança de IA da sua organização em 14 controles. Com esta ferramenta, você pode:",
+    "description": "A ferramenta AISVS oferece uma interface no navegador para avaliar a postura de segurança de IA da sua organização nos 12 controles do OWASP AISVS 1.01. Com esta ferramenta, você pode:",
     "features": {
-      "feature1": "Avaliar práticas de segurança de IA em 14 controles",
+      "feature1": "Avaliar práticas de segurança de IA em 12 controles",
       "feature2": "Visualizar a maturidade de segurança com gráficos dinâmicos",
       "feature3": "Comparar resultados ao longo do tempo e obter análise por IA",
       "feature1Desc": "Avalie práticas de segurança de IA desde dados de treino até governança de modelos.",
-      "feature2Desc": "Gere gráficos de radar e barras mostrando sua postura nos 14 controles do AISVS.",
+      "feature2Desc": "Gere gráficos de radar e barras mostrando sua postura nos 12 controles do AISVS.",
       "feature3Desc": "Os resultados ficam armazenados localmente em JSON — privados e nunca enviados a servidores."
     },
     "startAssessment": "Iniciar Avaliação",
@@ -64,12 +64,10 @@
       "c06": "C6 Cadeia de Fornecimento",
       "c07": "C7 Comportamento do Modelo",
       "c08": "C8 Memória e Vetores",
-      "c09": "C9 Ações Autônomas",
+      "c09": "C9 Segurança de Agentes",
       "c10": "C10 Segurança MCP",
       "c11": "C11 Robustez Adversarial",
-      "c12": "C12 Privacidade",
-      "c13": "C13 Monitoramento",
-      "c14": "C14 Supervisão Humana",
+      "c12": "C12 Monitoramento e Registro",
       "details": "Detalhes"
     }
   },
@@ -160,12 +158,10 @@
       "Control 6": "C6 Cadeia de Fornec.",
       "Control 7": "C7 Comportamento",
       "Control 8": "C8 Memória e Vetores",
-      "Control 9": "C9 Ações Autônomas",
+      "Control 9": "C9 Agentes",
       "Control 10": "C10 MCP",
       "Control 11": "C11 Adversarial",
-      "Control 12": "C12 Privacidade",
-      "Control 13": "C13 Monitoramento",
-      "Control 14": "C14 Supervisão Humana"
+      "Control 12": "C12 Monitoramento"
     },
     "practices": {
       "Strategy and Metrics": "Estratégia e Métricas",
@@ -193,6 +189,11 @@
     "plansTitle": "Planos de Ação",
     "plansSubtitle": "Acompanhe ações corretivas vinculadas aos subcontroles AISVS.",
     "coverageSummary": "{count} de {total} subcontroles têm uma meta.",
+    "legacyNoticeTitle": "Metas e planos de um rascunho anterior do AISVS foram arquivados",
+    "legacyNoticeBody": "O AISVSwise agora segue o OWASP AISVS 1.01 (12 controles, 213 requisitos). Os IDs de subcontroles do rascunho anterior, com 14 controles, não correspondem mais; por isso suas metas e planos de ação salvos foram arquivados neste dispositivo, em vez de serem aplicados aos subcontroles errados. Baixe o arquivo para recriar o que ainda precisar.",
+    "legacyNoticeDownload": "Baixar arquivo (JSON)",
+    "legacyNoticeDismiss": "Excluir arquivo",
+    "legacyNoticeDismissConfirm": "Excluir permanentemente as metas e os planos arquivados deste dispositivo?",
     "saved": "Salvo",
     "presetLabel": "Definir todas as metas:",
     "clearAll": "Limpar todas",
@@ -258,7 +259,10 @@
   },
   "upload": {
     "dropzone": "Arraste e solte arquivos aqui, ou clique para selecionar",
-    "errorFormat": "O(s) arquivo(s) enviado(s) não estão no formato JSON. Use apenas arquivos JSON gerados por esta ferramenta"
+    "errorFormat": "O(s) arquivo(s) enviado(s) não estão no formato JSON. Use apenas arquivos JSON gerados por esta ferramenta",
+    "errorLegacyDraft": "Este arquivo foi salvo com um rascunho anterior do AISVS (14 controles) e não pode ser carregado. O AISVSwise agora segue o OWASP AISVS 1.01 (12 controles); faça uma nova avaliação.",
+    "errorOtherVersion": "Este arquivo foi salvo para outra versão do AISVS e não pode ser carregado. Esta versão do AISVSwise avalia o OWASP AISVS 1.01.",
+    "errorTooLarge": "Não foi possível carregar o arquivo: ele é grande demais (limite de 1 MB) ou o armazenamento do navegador está cheio."
   },
   "notFound": {
     "title": "404 - Ops!",
@@ -378,7 +382,7 @@
     "plansTitle": "AISVS | Planos de Ação",
     "aboutTitle": "AISVS | Sobre",
     "aiTitle": "AISVS | Configurações de IA",
-    "description": "Ferramenta OWASP AISVS - Avalie a postura de segurança de IA da sua organização em 14 controles",
+    "description": "Ferramenta OWASP AISVS - Avalie a postura de segurança de IA da sua organização em 12 controles",
     "keywords": "owasp, aisvs, segurança de ia, llm, avaliação, padrão de verificação, inteligência artificial"
   }
 }

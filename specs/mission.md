@@ -3,7 +3,7 @@
 ## What we do
 
 AISVSwise is an open-source web application for assessing the security maturity
-of AI systems against the 14 controls and 97 subcontrols in the OWASP AISVS. It
+of AI systems against the 12 controls, 44 subcontrols, and 213 requirements of OWASP AISVS 1.01. It
 also provides gap analysis, targets, action plans, and recommendations assisted
 by AI providers configured by the user.
 

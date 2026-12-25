@@ -3,6 +3,7 @@ import type { GetStaticProps } from 'next';
 import { useTranslations } from 'next-intl';
 import { ListChecks } from 'lucide-react';
 import ActionPlansManager from '../features/maturity/ActionPlansManager';
+import LegacyDataNotice from '../features/maturity/LegacyDataNotice';
 
 export default function ActionPlans() {
     const t = useTranslations('maturity');
@@ -23,6 +24,7 @@ export default function ActionPlans() {
                     </h1>
                 </div>
                 <p className="mb-8 text-slate-400">{t('plansSubtitle')}</p>
+                <LegacyDataNotice />
                 <ActionPlansManager />
             </div>
         </>

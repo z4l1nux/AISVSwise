@@ -14,7 +14,7 @@
 
 **AISVSwise** is an open-source, browser-based assessment tool for the [OWASP Artificial Intelligence Security Verification Standard (AISVS)](https://owasp.org/www-project-artificial-intelligence-security-verification-standard/).
 
-OWASP AISVS is an open framework for verifying the security of AI systems — including LLMs, agents, RAG pipelines, and model infrastructure. AISVSwise walks your organization through all 14 AISVS controls, scores your maturity across 97 sub-controls, and provides AI-powered improvement recommendations — all without uploading any data to a server.
+OWASP AISVS is an open framework for verifying the security of AI systems — including LLMs, agents, RAG pipelines, and model infrastructure. AISVSwise walks your organization through the 12 controls of [AISVS 1.01](https://github.com/OWASP/AISVS/releases/tag/v1.01), scores your maturity across 44 sub-controls and 213 requirements, and provides AI-powered improvement recommendations — all without uploading any data to a server.
 
 ## ✨ What's New in This Version
 
@@ -28,7 +28,7 @@ OWASP AISVS is an open framework for verifying the security of AI systems — in
 
 ### 🌍 Portuguese Translation
 
-- ✅ **Full Portuguese (PT-BR) survey** — All 14 control pages, 97 panel names, and answer choices translated
+- ✅ **Full Portuguese (PT-BR) survey** — All 12 control pages, 44 sub-control names, 213 requirements, and answer choices translated
 - ✅ **Complete i18n parity** — `en.json` and `pt.json` fully in sync (validated by CI tests)
 - ✅ **Accessibility strings** — Alt text and `aria-label` attributes fully translated (`a11y` namespace)
 - ✅ **LLM provider labels** — Provider names translated via `providers` namespace
@@ -122,12 +122,12 @@ AISVSwise supports multiple languages via **next-intl v4**.
 
 ### Assessment Page (`/assessment`)
 
-- **14 AISVS Controls** covering the full AI security lifecycle:
+- **12 AISVS 1.01 Controls** covering the full AI security lifecycle:
     - C1 Training Data · C2 Input Validation · C3 Model Lifecycle · C4 Infrastructure
     - C5 Access Control · C6 Supply Chain · C7 Model Behavior · C8 Memory & Vectors
-    - C9 Agentic Actions · C10 MCP Security · C11 Adversarial Robustness · C12 Privacy
-    - C13 Monitoring · C14 Human Oversight
-- **97 sub-control panels** with 454 individual verification questions
+    - C9 Agentic Security · C10 MCP Security · C11 Adversarial Robustness · C12 Monitoring & Logging
+- **44 sub-control panels** with 213 verification questions, one per AISVS 1.01 requirement, labelled with its official ID (for example `C9.2.11`) and level
+- Appendix C of AISVS (AI coding agents) is not part of the assessment
 - **4-point scale** per question: No / Yes, for some / Yes, for most / Yes, for all
 - **Progress Tracking** — Save and resume assessments at any time
 - **Import/Export** — Share results in JSON format
@@ -138,7 +138,7 @@ AISVSwise supports multiple languages via **next-intl v4**.
 - **Visual Analytics:**
     - 🎯 Gauge Chart — Overall maturity score (0–3 scale)
     - 📊 Bar Charts — Response distribution and control scores
-    - 🕸️ Radar Charts — Multi-dimensional view across all 14 controls
+    - 🕸️ Radar Charts — Multi-dimensional view across all 12 controls
     - 📋 Practice Breakdown Table — Color-coded maturity levels (Initial / Managed / Defined / Optimized)
 - **Comparison Mode** — Compare current vs. previous assessments
 - **Target Gap Analysis** — Compare completed sub-control scores with local targets, including per-control averages and the largest shortfalls
@@ -167,12 +167,21 @@ AISVSwise supports multiple languages via **next-intl v4**.
 ## 🎯 Usage Guide
 
 1. **Start Assessment** — Navigate to `/assessment`
-2. **Complete Questions** — Answer verification questions across all 14 AISVS controls
+2. **Complete Questions** — Answer verification questions across all 12 AISVS controls
 3. **Save Progress** — Use "Save Responses" to back up your work at any time
 4. **View Results** — Navigate to `/results` to see charts and your maturity score
 5. **Set Targets** — Define desired maturity levels at `/targets`; incomplete sub-controls are excluded from gap calculations
 6. **Track Improvements** — Create and manage remediation work at `/action-plans`
 7. **AI Analysis** — Configure a provider at `/ai`, then click "Analyze Results"
+
+### Upgrading from an earlier build
+
+Earlier builds assessed a pre-1.0 AISVS draft (14 controls, 454 questions) that
+does not map to the released standard. Assessment files saved with that draft
+are refused on import, and targets and action plans saved by those builds are
+archived on the device (download or delete them from the notice on the Targets
+and Action Plans pages). To adopt a newer AISVS release, see
+`specs/2026-12-25-aisvs-1-01-update/EXECUTE.md`.
 8. **Compare** — Upload a previous JSON report to visualize improvements over time
 
 ## 🏗️ Project Structure
@@ -193,10 +202,8 @@ AISVSwise/
 │   │   ├── assessment/         # Survey engine, panels, navigation
 │   │   │   ├── graphs/         # Chart class definitions (.ts)
 │   │   │   └── surveys/
-│   │   │       ├── surveypages/    # c01.ts … c14.ts (control pages)
-│   │   │       ├── surveypanels/   # c01/ … c14/ (sub-control panels)
-│   │   │       ├── translations-pt.ts  # PT translations + translateSurvey()
-│   │   │       └── totalsurvey.ts  # Aggregates all 14 controls
+│   │   │       ├── aisvs/          # AISVS 1.01 catalog (EN/PT JSON), survey builder, compatibility helpers
+│   │   │       └── totalsurvey.ts  # SurveyJS definition for the current locale
 │   │   ├── results/            # GaugeChart component
 │   │   └── ai-analysis/        # LLM integration (settings, analysis, crypto, prompt)
 │   ├── components/             # Shared UI components

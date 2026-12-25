@@ -38,7 +38,7 @@ describe('assessmentCalculator', () => {
       expect(calc.businessFunctionNames).toHaveLength(TOTAL_PAGES)
     })
 
-    it('initialises with AISVS control names (Control 1 … Control 14)', () => {
+    it('initialises with AISVS control names (Control 1 … Control 12)', () => {
       const calc = new assessmentCalculator(buildAnswerValues())
       expect(calc.businessFunctionNames[0]).toBe('Control 1')
       expect(calc.businessFunctionNames[TOTAL_PAGES - 1]).toBe(`Control ${TOTAL_PAGES}`)
@@ -117,17 +117,18 @@ describe('assessmentCalculator', () => {
       expect(calc.practiceCompleted.every(Boolean)).toBe(true)
     })
 
-    it('produces exactly 14 business function scores (one per AISVS control)', () => {
+    it('produces exactly 12 business function scores (one per AISVS control)', () => {
       const calc = new assessmentCalculator(buildAnswerValues(0.5))
       calc.computeResults()
-      expect(calc.businessFunctionScores).toHaveLength(TOTAL_PAGES)
+      expect(calc.businessFunctionScores).toHaveLength(12)
+      expect(TOTAL_PAGES).toBe(12)
     })
 
     it('populates practice names from sammModel (AISVS panel names)', () => {
       const calc = new assessmentCalculator(buildAnswerValues(1))
       calc.computeResults()
-      expect(calc.practiceNames).toContain('C1.1 Training Data Origin & Traceability')
-      expect(calc.practiceNames).toContain('C14.1 Kill-Switch & Override Mechanisms')
+      expect(calc.practiceNames).toContain('C1.1 Training Data Origin & Data Security')
+      expect(calc.practiceNames).toContain('C12.5 Training Data & Model Lifecycle Audit')
     })
 
     it('maximum overall score is 3 when all questions answered with 1', () => {

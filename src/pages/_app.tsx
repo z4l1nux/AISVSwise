@@ -4,6 +4,17 @@ import { NextIntlClientProvider } from 'next-intl';
 import { useRouter } from 'next/router';
 import { useEffect } from 'react';
 import type { AppProps } from 'next/app';
+import { purgeLegacySessionState } from '../features/assessment/surveys/aisvs/compat';
+
+// Drop pre-1.0 draft answers left by a tab that stayed open across the upgrade.
+// Runs once on the client, before any page reads the assessment state.
+if (typeof window !== 'undefined') {
+    try {
+        purgeLegacySessionState(window.sessionStorage);
+    } catch {
+        // Storage can be unavailable (privacy mode); the app works without it.
+    }
+}
 
 function MyApp({ Component, pageProps }: AppProps) {
     const router = useRouter();

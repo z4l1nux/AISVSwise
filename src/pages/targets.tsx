@@ -4,6 +4,7 @@ import type { GetStaticProps } from 'next';
 import { useTranslations } from 'next-intl';
 import { Target } from 'lucide-react';
 import TargetEditor from '../features/maturity/TargetEditor';
+import LegacyDataNotice from '../features/maturity/LegacyDataNotice';
 
 export default function Targets() {
     const t = useTranslations('maturity');
@@ -28,6 +29,7 @@ export default function Targets() {
                     {t('targetsHint')}{' '}
                     <Link href="/results" className="text-cyan-400 hover:text-cyan-300">{t('targetsSeeGap')} →</Link>
                 </p>
+                <LegacyDataNotice />
                 <TargetEditor />
             </div>
         </>

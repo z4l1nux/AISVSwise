@@ -10,7 +10,8 @@ import SurveyNav from './surveynav';
 import DropButton from '../../components/buttons/dropdownbutton';
 import SurveyButton from '../../components/buttons/surveybuttons';
 import { useRouter } from 'next/router';
-import question_desc from './surveys/question_desc';
+import { CHAPTERS } from './surveys/aisvs/catalog';
+import { stampVersion } from './surveys/aisvs/compat';
 import './surveys/survey-pt';
 
 let survey: Model;
@@ -152,7 +153,7 @@ const Mysurvey: React.FC<MySurveyProps> = (prop) => {
 
     function saveResponses() {
         const a = document.createElement('a');
-        const data: Record<string, any> = JSON.parse(sessionStorage.getItem('assessmentState')!);
+        const data: Record<string, any> = stampVersion(JSON.parse(sessionStorage.getItem('assessmentState')!));
         a.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(JSON.stringify(data)));
         const ts = formatDate(new Date());
         let fileName: string;
@@ -181,11 +182,7 @@ const Mysurvey: React.FC<MySurveyProps> = (prop) => {
         setSurvey(survey);
     }
 
-    const AISVS_PAGES = [
-        'Control 1', 'Control 2', 'Control 3', 'Control 4', 'Control 5',
-        'Control 6', 'Control 7', 'Control 8', 'Control 9', 'Control 10',
-        'Control 11', 'Control 12', 'Control 13', 'Control 14'
-    ];
+    const AISVS_PAGES = CHAPTERS.map(chapter => chapter.pageName);
 
     function changePage(pageName: string) {
         if (pageName !== 'next') {

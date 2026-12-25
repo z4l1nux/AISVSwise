@@ -3,7 +3,7 @@ import { computeGap, topGaps } from '../src/features/maturity/gapAnalysis';
 describe('AISVS gap analysis', () => {
     it('does not turn incomplete sub-controls into zero-score gaps', () => {
         const summary = computeGap({
-            practiceNames: ['C1.1 Training Data Origin & Traceability'],
+            practiceNames: ['C1.1 Training Data Origin & Data Security'],
             practiceScores: [0],
             practiceCompleted: [false],
             targets: { 'C1.1': { target: 2 } },
@@ -24,8 +24,8 @@ describe('AISVS gap analysis', () => {
     it('compares completed scores against targets and ignores unassessed rows in aggregates', () => {
         const summary = computeGap({
             practiceNames: [
-                'C1.1 Training Data Origin & Traceability',
-                'C1.2 Training Data Security & Integrity',
+                'C1.1 Training Data Origin & Data Security',
+                'C1.2 Data Labeling and Annotation Security',
             ],
             practiceScores: [1, 0],
             practiceCompleted: [true, false],
@@ -36,7 +36,7 @@ describe('AISVS gap analysis', () => {
         expect(summary.overall).toEqual({ current: 1, target: 2, gap: 1 });
         expect(summary.coverage).toEqual({
             practicesWithTarget: 2,
-            totalPractices: 97,
+            totalPractices: 44,
             assessedPractices: 1,
         });
         expect(topGaps(summary).map(row => row.practiceId)).toEqual(['C1.1']);
@@ -45,9 +45,9 @@ describe('AISVS gap analysis', () => {
     it('weights overall gap by control, matching assessment score aggregation', () => {
         const summary = computeGap({
             practiceNames: [
-                'C1.1 Training Data Origin & Traceability',
-                'C1.2 Training Data Security & Integrity',
-                'C2.1 Prompt Injection Defense',
+                'C1.1 Training Data Origin & Data Security',
+                'C1.2 Data Labeling and Annotation Security',
+                'C2.1 Prompt Injection Defenses',
             ],
             practiceScores: [3, 1, 0],
             practiceCompleted: [true, true, true],

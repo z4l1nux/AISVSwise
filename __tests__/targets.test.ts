@@ -1,3 +1,4 @@
+import { STANDARD_VERSION_KEY } from '../src/features/maturity/standardVersion';
 import {
     TARGETS_STORAGE_KEY,
     clampTarget,
@@ -25,6 +26,7 @@ describe('targets', () => {
     });
 
     it('drops invalid saved entries and clears targets', () => {
+        localStorage.setItem(STANDARD_VERSION_KEY, '1.01');
         localStorage.setItem(TARGETS_STORAGE_KEY, JSON.stringify({
             'C1.1': { target: 4 },
             'C99.1': { target: 2 },

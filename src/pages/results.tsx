@@ -19,6 +19,8 @@ import Bargraph from '../features/assessment/graphs/bargraph';
 import InputFile from '../components/inputfile';
 import Dataset from '../features/assessment/graphs/datasetprops';
 import assessmentCalculator from '../features/assessment/graphs/testCalculator';
+import { isRequirementKey } from '../features/assessment/surveys/aisvs/keys';
+import { stampVersion } from '../features/assessment/surveys/aisvs/compat';
 import SurveyButton from '../components/buttons/surveybuttons';
 import type { GetServerSideProps } from 'next';
 import type {
@@ -234,7 +236,7 @@ const Results = () => {
 
         const hasAnswers = assessmentSessionState &&
             Object.keys(assessmentSessionState).some(
-                k => k.startsWith('q_c') && assessmentSessionState[k] !== null
+                k => isRequirementKey(k) && assessmentSessionState[k] !== null
             );
         if (!hasAnswers) {
             setCompletionText(t('mustComplete'));
@@ -550,7 +552,7 @@ const Results = () => {
                             <p className="font-semibold mb-3 text-slate-200">{t('saveJson')}</p>
                             <button className="btn" onClick={() =>
                                 saveText(
-                                    JSON.stringify(dataENV[0]),
+                                    JSON.stringify(stampVersion(dataENV[0])),
                                     `${scoreData?.company || 'AISVS'}-${scoreData?.project || 'Assessment'}.json`
                                 )
                             }>

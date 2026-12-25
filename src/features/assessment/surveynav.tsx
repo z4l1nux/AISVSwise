@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import NavButton from '../../components/buttons/navbutton';
+import { CHAPTERS } from './surveys/aisvs/catalog';
 
 interface ButtonItem {
   name: string;
@@ -28,22 +29,11 @@ const SurveyNav: React.FC<SurveyNavProps> = (props) => {
     }
   }, [display]);
 
-  const buttonState: ButtonItem[] = [
-    { name: 'Control 1',  displayName: t('c01'), state: true  },
-    { name: 'Control 2',  displayName: t('c02'), state: false },
-    { name: 'Control 3',  displayName: t('c03'), state: false },
-    { name: 'Control 4',  displayName: t('c04'), state: false },
-    { name: 'Control 5',  displayName: t('c05'), state: false },
-    { name: 'Control 6',  displayName: t('c06'), state: false },
-    { name: 'Control 7',  displayName: t('c07'), state: false },
-    { name: 'Control 8',  displayName: t('c08'), state: false },
-    { name: 'Control 9',  displayName: t('c09'), state: false },
-    { name: 'Control 10', displayName: t('c10'), state: false },
-    { name: 'Control 11', displayName: t('c11'), state: false },
-    { name: 'Control 12', displayName: t('c12'), state: false },
-    { name: 'Control 13', displayName: t('c13'), state: false },
-    { name: 'Control 14', displayName: t('c14'), state: false },
-  ];
+  const buttonState: ButtonItem[] = CHAPTERS.map((chapter, index) => ({
+    name: chapter.pageName,
+    displayName: t(`c${String(chapter.number).padStart(2, '0')}`),
+    state: index === 0,
+  }));
 
   function updateButtonState(index: number) {
     props.onClick(buttonState[index].name);
