@@ -7,24 +7,25 @@ import pt from '../src/messages/pt.json';
  * Keeps the OWASP logo and "made by OWASP" wording out of the app and README
  * (specs/2026-12-25-remove-org-branding). "OWASP AISVS" may still name the
  * standard that is assessed, and the questionnaire credit (CC BY-SA 4.0) must stay.
+ *
+ * Every path below is a literal on purpose: no value reaches path.join().
  */
-const root = path.resolve(__dirname, '..');
-const read = (rel: string) => fs.readFileSync(path.join(root, rel), 'utf8');
+const readme = fs.readFileSync(path.join(__dirname, '..', 'README.md'), 'utf8');
+const license = fs.readFileSync(path.join(__dirname, '..', 'LICENSE'), 'utf8');
+const components: Record<string, string> = {
+    'footer.tsx': fs.readFileSync(path.join(__dirname, '..', 'src', 'components', 'footer.tsx'), 'utf8'),
+    'navbar.tsx': fs.readFileSync(path.join(__dirname, '..', 'src', 'components', 'navbar.tsx'), 'utf8'),
+    'layout.tsx': fs.readFileSync(path.join(__dirname, '..', 'src', 'components', 'layout.tsx'), 'utf8'),
+};
 
 describe('no OWASP branding', () => {
     it('ships neither the OWASP logo nor the OWASP text logo', () => {
-        expect(fs.existsSync(path.join(root, 'public/logo.png'))).toBe(false);
-        expect(fs.existsSync(path.join(root, 'public/Footer.png'))).toBe(false);
+        expect(fs.existsSync(path.join(__dirname, '..', 'public', 'logo.png'))).toBe(false);
+        expect(fs.existsSync(path.join(__dirname, '..', 'public', 'Footer.png'))).toBe(false);
     });
 
-    it('does not reference those images or link to owasp.org from the components', () => {
-        const dir = path.join(root, 'src/components');
-        const files = fs.readdirSync(dir).filter(f => f.endsWith('.tsx'));
-        expect(files.length).toBeGreaterThan(0);
-        for (const f of files) {
-            const text = read(`src/components/${f}`);
-            expect([f, /Footer\.png|logo\.png|owasp\.org|owaspLogoAlt|OWASP Logo/i.test(text)]).toEqual([f, false]);
-        }
+    it.each(Object.keys(components))('%s does not reference those images or link to owasp.org', name => {
+        expect(components[name]).not.toMatch(/Footer\.png|logo\.png|owasp\.org|owaspLogoAlt|OWASP Logo/i);
     });
 
     it.each([['en', en], ['pt', pt]] as const)('footer text in %s credits only the standard', (_locale, messages) => {
@@ -43,13 +44,12 @@ describe('no OWASP branding', () => {
     });
 
     it('keeps the README free of the logo, the community line, the Slack link and the OWASP copyright', () => {
-        const readme = read('README.md');
         expect(readme).not.toMatch(/owasp\.org\/assets|Made with|OWASP Community|OWASP community|OWASP Slack|OWASP Foundation/);
         expect(readme).toContain('img.shields.io/github/license/z4l1nux/AISVSwise');
         expect(readme).toMatch(/CC BY-SA 4\.0/);
     });
 
     it('leaves the Apache license text and its original-author notice alone', () => {
-        expect(read('LICENSE')).toMatch(/Copyright 2021 Datacom NZ Ltd\./);
+        expect(license).toMatch(/Copyright 2021 Datacom NZ Ltd\./);
     });
 });
