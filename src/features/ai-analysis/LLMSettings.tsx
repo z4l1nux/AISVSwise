@@ -145,7 +145,7 @@ export default function LLMSettings({ onSaved }: LLMSettingsProps) {
     };
     const labelStyle: React.CSSProperties = {
         display: 'block', fontWeight: 600, fontSize: '13px',
-        color: '#4a5568', marginBottom: '6px',
+        color: '#a0aec0', marginBottom: '6px',
     };
     const sectionStyle: React.CSSProperties = { marginBottom: '22px' };
     const rowStyle: React.CSSProperties = { display: 'flex', gap: '10px', alignItems: 'flex-end' };
