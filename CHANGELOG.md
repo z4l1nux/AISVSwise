@@ -28,6 +28,9 @@
 
 ### Fixed
 
+- Update `glob` to 15.0.20 (override `^15.0.5`), `ws` to 8.23.4 and `js-yaml` to 3.15.3 and
+  4.3.3, which covers Dependabot alerts #131, #132, #133, #134, #136 and #137. `glob` 15 needs
+  Node 20 or 22+.
 - The English results page showed the Portuguese words "requisitos" (level cards) and
   "Controle" (heatmap header); both are now translated.
 - README described a gauge chart and on-page radar charts that the results page does not
